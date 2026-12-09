@@ -30,8 +30,10 @@ function App() {
      <Header emprestimo={emprestimos.length}></Header>
      <main className='bg-gray-300'>
       <FilterBar generos={generos} generoBuscar={buscaGenero} setBuscaGenero={setBuscaGenero}></FilterBar>
-      <BookGrid livros={livroBuscar} emprestimosFeitos={emprestimos} funcEmprestar={emprestar}></BookGrid>
+      <div className='grid grid-cols-1 md:grid-cols-[250px_1fr] items-start'>
       <LoanPanel emprestimosFeitos={emprestimos} devolucao={devolucao}></LoanPanel>
+      <BookGrid livros={livroBuscar} emprestimosFeitos={emprestimos} funcEmprestar={emprestar}></BookGrid>
+      </div>
      </main>
     </>
   )
