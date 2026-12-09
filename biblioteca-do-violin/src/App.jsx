@@ -11,15 +11,26 @@ import { generos, livros } from './data/livros'
 function App() {
   const [emprestimos, setEmprestimos] = useState([])
   const [buscaGenero, setBuscaGenero] = useState('todos')
-  const livroBuscar = buscaGenero == 'todos' ? livros : livros.filter((l) => l.genero == buscaGenero)
+  const livroBuscar = buscaGenero == 'todos' ? livros : livros.filter((L) => L.genero == buscaGenero)
 
+  function emprestar(livro){
+    if (emprestimos.includes(livro)){
+      return console.log("esse livro já foi emprestado!")
+    }else{
+      setEmprestimos([...emprestimos, livro])
+    }
+  }
+
+  function devolucao(){
+
+  }
 
   return (
     <>
      <Header emprestimo={emprestimos.length}></Header>
      <main>
       <FilterBar generos={generos} generoBuscar={buscaGenero} setBuscaGenero={setBuscaGenero}></FilterBar>
-      <BookGrid livros={livros}></BookGrid>
+      <BookGrid livros={livroBuscar} emprestimosFeitos={emprestimos} funcEmprestar={emprestar}></BookGrid>
      </main>
     </>
   )

@@ -3,7 +3,7 @@ export const livros = [
         id: 1,
         titulo: "Mato Seihei no Slave Vol. 2",
         autor: "takahiro",
-        genero: "shonen",
+        genero: "hentai",
         paginas: "194",
         disponivel: true
     },
