@@ -2,13 +2,14 @@ import FilterBar from "./FilterBar"
 
 export default function Header ({emprestimo}){
     return (
-        <header className="flex justify-between bg-white border-b border-black " >
+        <header className="flex item-center justify-between p-4 bg-white border-b-4 border-gray-900 " >
             <div className="flex flex-col items-center">
                 <h1 className="text-xl">BIBLIOTECA DIGITAL</h1>
                 <span className="hidden text-sm sm:inline">Seja bem vindo!</span>
             </div>
-            <div className="flex items-center">
-                <p> emprestimos feitos: {emprestimo}</p>
+            <div className="flex flex-col text-center">
+                <span> emprestimos realizados:</span>
+                <span>{emprestimo}</span>
             </div>
         </header>
     )
