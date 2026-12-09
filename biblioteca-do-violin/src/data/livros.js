@@ -70,6 +70,15 @@ export const livros = [
         paginas: "180",
         disponivel: false
     },
+
+    {
+        id: 10,
+        titulo: "Berserk vol. 14",
+        autor: "Kentaro Miura",
+        genero: "seinen",
+        paginas: "210",
+        disponivel: true
+    },
 ]
 
 export const generos = ["todos","shonen", "ficção científica", "horror", "mistério", "seinen"]

@@ -21,7 +21,8 @@ function App() {
     }
   }
 
-  function devolucao(){
+  function devolucao(idLivro){
+    setEmprestimos((livro) => livro.filter((L) => idLivro !== L.id))
   }
 
   return (
@@ -30,7 +31,7 @@ function App() {
      <main className='bg-gray-300'>
       <FilterBar generos={generos} generoBuscar={buscaGenero} setBuscaGenero={setBuscaGenero}></FilterBar>
       <BookGrid livros={livroBuscar} emprestimosFeitos={emprestimos} funcEmprestar={emprestar}></BookGrid>
-      <LoanPanel emprestimosFeitos={emprestimos}></LoanPanel>
+      <LoanPanel emprestimosFeitos={emprestimos} devolucao={devolucao}></LoanPanel>
      </main>
     </>
   )
