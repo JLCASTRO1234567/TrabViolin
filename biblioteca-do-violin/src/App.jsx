@@ -30,6 +30,7 @@ function App() {
      <main>
       <FilterBar generos={generos} generoBuscar={buscaGenero} setBuscaGenero={setBuscaGenero}></FilterBar>
       <BookGrid livros={livroBuscar} emprestimosFeitos={emprestimos} funcEmprestar={emprestar}></BookGrid>
+      <LoanPanel></LoanPanel>
      </main>
     </>
   )
