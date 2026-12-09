@@ -5,7 +5,7 @@ export const livros = [
         autor: "takahiro",
         genero: "hentai",
         paginas: "194",
-        disponivel: true
+        disponivel: false
     },
 
     {

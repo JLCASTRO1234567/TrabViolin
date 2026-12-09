@@ -9,7 +9,7 @@ export default function Header ({emprestimo}){
             </div>
             <div className="flex flex-col text-center">
                 <span> emprestimos realizados:</span>
-                <span>{emprestimo}</span>
+                <span>({emprestimo})</span>
             </div>
         </header>
     )

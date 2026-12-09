@@ -1,9 +1,18 @@
-
+import { useState } from "react"
+import { consultar } from "../lib/consulta"
 
 export default function BookCard ({livro, emprestimosFeitos, funcEmprestar}){
     const { titulo, autor, genero, paginas, disponivel} = livro
     const botaoDesabilitado = !disponivel || emprestimosFeitos
     const botaoEmprestimo = emprestimosFeitos ? 'Já foi emprestado.' : disponivel ? 'emprestar' : 'indisponível no momento.'
+    const [consulta, setConsulta ] = useState(null)
+    
+    async function consultaDisponivel() {
+        setConsulta('load')
+        const resultado = await consultar(livro)
+        setConsulta(resultado && !emprestimosFeitos)
+    }
+
 
     return (
         <article className="group rounded-b-md border-4 border-purple-900 p-4 hover:shadow-lg">
@@ -20,6 +29,16 @@ export default function BookCard ({livro, emprestimosFeitos, funcEmprestar}){
                 disabled={botaoDesabilitado}
                 className="mt-2.5 bg-gray-600 rounded-2xl px-4 py-2 text-white hover:bg-gray-400 focus:outline-2outline-gray-600 disabled:cursor-not-allowed"
                 >{botaoEmprestimo}</button>
+                <button
+                onClick={() => consultaDisponivel()}
+                className="mt-2.5 bg-gray-600 rounded-2xl px-4 py-2 text-white hover:bg-gray-400"
+                >
+                {consulta == null && <p>Consultar disponibilidade</p>}
+                {consulta == 'load' && <p>Carregando...</p>}
+                {consulta == true && <p>Disponível para empréstimo</p>}
+                {consulta == false && <p>Indisponível no momento</p>}
+                </button>
+                <button>devolver</button>
             </div>
         </article>
     )
