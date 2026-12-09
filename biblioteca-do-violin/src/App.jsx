@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './Index.css'
+import './index.css'
 import Header from './components/Header'
 import FilterBar from './components/FilterBar'
 import BookGrid from './components/BookGrid'
@@ -30,7 +30,7 @@ function App() {
      <main className='bg-gray-300'>
       <FilterBar generos={generos} generoBuscar={buscaGenero} setBuscaGenero={setBuscaGenero}></FilterBar>
       <BookGrid livros={livroBuscar} emprestimosFeitos={emprestimos} funcEmprestar={emprestar}></BookGrid>
-      <LoanPanel></LoanPanel>
+      <LoanPanel emprestimosFeitos={emprestimos}></LoanPanel>
      </main>
     </>
   )

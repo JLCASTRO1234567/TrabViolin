@@ -1,4 +1,3 @@
-import FilterBar from "./FilterBar"
 
 export default function Header ({emprestimo}){
     return (
