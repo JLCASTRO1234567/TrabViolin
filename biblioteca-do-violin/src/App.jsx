@@ -3,15 +3,17 @@ import './Index.css'
 import Header from './components/Header'
 import FilterBar from './components/FilterBar'
 
+import { generos, livros } from './data/livros'
+
 function App() {
-  const [emprestimos, setEmprestimos] = useState(0)
+  const [emprestimos, setEmprestimos] = useState([])
   const [buscaGenero, setBuscaGenero] = useState('todos')
 
   return (
     <>
-     <Header emprestimo={emprestimos}></Header>
+     <Header emprestimo={emprestimos.length}></Header>
      <main>
-      <p>AAaa</p>
+      <FilterBar generos={generos} generoBuscar={buscaGenero} setBuscaGenero={setBuscaGenero}></FilterBar>
      </main>
     </>
   )

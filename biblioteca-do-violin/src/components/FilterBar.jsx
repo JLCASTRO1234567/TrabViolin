@@ -1,14 +1,17 @@
 
 
-export default function FilterBar ({genero, buscaGenero, setBuscaGenero }){
+export default function FilterBar ({generos, generoBuscar ,setBuscaGenero }){
 
     return (
-        <div className="flex items-center mb-2.5">
-            <input type="text" 
-            placeholder="pesquise um gênero..." 
-            value={buscaGenero} 
-            className="rounded-lg border border-gray-600 bg-white"
-            setBuscaGenero/>
+        <div className="flex items-center bg-gray-800 text-amber-50 mb-2.5">
+            {generos.map((genero) => (
+                <button key={genero}
+                aria-pressed={genero === generoBuscar}
+                className={`px-3 py-1 ${ generoBuscar === genero ? 'bg-gray-800' : 'hover:bg-gray-700 text-gray-500'}`}
+                onClick={() => setBuscaGenero(genero)}
+                >
+                    {genero}</button>
+            ))}
         </div>
     )   
 }
