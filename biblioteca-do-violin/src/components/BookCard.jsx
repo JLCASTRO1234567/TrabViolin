@@ -33,12 +33,10 @@ export default function BookCard ({livro, emprestimosFeitos, funcEmprestar}){
                 onClick={() => consultaDisponivel()}
                 className="mt-2.5 bg-gray-600 rounded-2xl px-4 py-2 text-white hover:bg-gray-400"
                 >
-                {consulta == null && <p>Consultar disponibilidade</p>}
-                {consulta == 'load' && <p>Carregando...</p>}
-                {consulta == true && <p>Disponível para empréstimo</p>}
-                {consulta == false && <p>Indisponível no momento</p>}
+                {consulta === 'load' ? 'Carregando...' : 'Consultar disponibilidade'}
                 </button>
-                <button>devolver</button>
+                {consulta == true && <p className="text-sm text-green-400">*Disponível para empréstimo</p>}
+                {consulta == false && <p className="text-sm text-red-400">*Indisponível no momento</p>}
             </div>
         </article>
     )
