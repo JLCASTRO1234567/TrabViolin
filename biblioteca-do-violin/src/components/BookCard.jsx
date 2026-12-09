@@ -15,7 +15,7 @@ export default function BookCard ({livro, emprestimosFeitos, funcEmprestar}){
 
 
     return (
-        <article className="group rounded-b-md border-4 border-purple-900 p-4 hover:shadow-lg">
+        <article className="group rounded-b-md bg-gray-100 border-4 border-purple-900 p-4 hover:shadow-lg">
             <div className="flex items-center justify-center">
                 <span className="text-2xl font-bold">Placeholder</span>
             </div>
