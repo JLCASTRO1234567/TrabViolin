@@ -1,4 +1,4 @@
-
+import { eventBus } from "../lib/eventBus"
 
 export default function LoanPanel ({emprestimosFeitos, devolucao}){
     
@@ -16,7 +16,7 @@ export default function LoanPanel ({emprestimosFeitos, devolucao}){
                             className="flex flex-row items-center justify-between gap-2 bg-gray-100 p-2 rounded-b-sm font-semibold">
                             <span className="min-w-0 wrap-break-word">{livro.titulo}</span>
                             <button
-                            onClick={() => devolucao(livro.id)}
+                            onClick={() => {devolucao(livro.id), eventBus.emitir('atividade', `devolveu o livro: ${livro.titulo} `)}}
                             className=""
                             >devolver</button>
                         </li>

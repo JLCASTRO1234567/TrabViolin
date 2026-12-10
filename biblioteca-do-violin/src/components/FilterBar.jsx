@@ -8,7 +8,7 @@ export default function FilterBar ({generos, generoBuscar ,setBuscaGenero }){
                 <button key={genero}
                 aria-pressed={genero === generoBuscar}
                 className={`px-3 py-1 wrap-break-word ${ generoBuscar === genero ? 'bg-gray-800' : 'hover:bg-gray-700 text-gray-500'}`}
-                onClick={() => {setBuscaGenero(genero), eventBus.emitir('buscaGenero', `buscou livros de ${genero}`)}}
+                onClick={() => {setBuscaGenero(genero), eventBus.emitir('atividade', `buscou livros de ${genero}`)}}
                 >
                     {genero}</button>
             ))}

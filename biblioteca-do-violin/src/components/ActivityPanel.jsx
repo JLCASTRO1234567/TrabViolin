@@ -7,7 +7,7 @@ export default function ActivityPanel (){
     useEffect(() => {
         const cancelamento = eventBus.subscribe('atividade', (mensagem) => {
 
-            const objetoMensagem = {id: (Date.now), texto: mensagem}
+            const objetoMensagem = {id: Date.now(), texto: mensagem}
             
             setAtividade((atividades) => [objetoMensagem, ...atividades].slice(0, 5))
         })
@@ -17,9 +17,10 @@ export default function ActivityPanel (){
     }, [])
 
     return (
-        <section>
+        <section className="flex flex-col items-center">
             <h1>Atividade recente sua</h1>
-            {
+            <div>
+                {
                 atividade.length === 0 ? 
                 <span>Neunhuma atividade recente</span> :
                 <ul>
@@ -30,6 +31,7 @@ export default function ActivityPanel (){
                     )}
                 </ul>
             }
+            </div>
         </section>
     )
 }

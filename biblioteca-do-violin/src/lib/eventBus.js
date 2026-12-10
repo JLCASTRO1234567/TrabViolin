@@ -3,8 +3,9 @@ export function criarEventBus(){
 
     return {
         subscribe(evento, callback){
-            if (!observadores[evento])
+            if (!observadores[evento]){
             observadores[evento] = [];
+            }
             observadores[evento].push(callback);
 
             return function unsubscribe() {
@@ -12,7 +13,7 @@ export function criarEventBus(){
             }
         },
         emitir(evento, dado) {
-            (observadores[evento] || []).forEach(callback => { callback(dado)});
+            (observadores[evento] || []).forEach((callback => callback(dado)));
         }
     }
 }

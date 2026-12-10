@@ -8,7 +8,7 @@ import ReservationPanel from './components/ReservationForm'
 import Footer from './components/Footer'
 import { generos, livros } from './data/livros'
 import { eventBus } from './lib/eventBus'
-import ActivityPanel from './components/ActivityPanel'
+
 
 
 function App() {
@@ -21,7 +21,7 @@ function App() {
       return console.log("esse livro já foi emprestado!")
     }else{
       setEmprestimos([...emprestimos, livro])
-      eventBus.emitir('emprestimo', `livro emprestado: ${livro.titulo} `)
+      eventBus.emitir('atividade', `livro emprestado: ${livro.titulo} `)
     }
   }
 
@@ -39,7 +39,6 @@ function App() {
       <BookGrid livros={livroBuscar} emprestimosFeitos={emprestimos} funcEmprestar={emprestar}></BookGrid>
       </div>
       <ReservationPanel></ReservationPanel>
-      <ActivityPanel></ActivityPanel>
       <Footer></Footer>
      </main>
     </>
