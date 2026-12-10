@@ -37,7 +37,7 @@ export default function ReservationPanel (){
                     placeholder="Digite seu Email aqui!"
                     className="rounded bg-gray-100 text-gray-500 p-2" 
                 />
-                <button className="p-2 bg-yellow-400 rounded">
+                <button className="p-2 bg-yellow-400 rounded cursor-pointer">
                     enviar
                 </button>
                 </div>
